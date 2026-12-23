@@ -1,0 +1,9 @@
+{
+  "name": "es-el-camp-27",
+  "version": "1.0.0",
+  "description": "Campamentos Nacionales 2027 - CJN",
+  "private": true,
+  "scripts": {
+    "build": "node -e \"const fs=require('node:fs'); fs.mkdirSync('dist',{recursive:true}); for(const f of ['index.html','adolescentes.html','jovenes.html','style.css','app.js','assets']) fs.cpSync(f,'dist/'+f,{recursive:true});\""
+  }
+}
