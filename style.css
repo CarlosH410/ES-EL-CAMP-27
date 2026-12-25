@@ -3562,3 +3562,63 @@ body[data-camp="jovenes"] .detail-hero .hero-overlay {
     aspect-ratio: 1.45
   }
 }
+
+/* PREINSCRIPCIÓN OBLIGATORIA */
+
+.registration-deadline {
+    background: #ffffff;
+    border-left: 4px solid #cf2538;
+    padding: 24px;
+    margin-bottom: 30px;
+    border-radius: 4px;
+}
+
+.registration-deadline h3 {
+    color: #cf2538;
+    font-size: 24px;
+    font-weight: 800;
+    margin: 0 0 8px;
+}
+
+.registration-deadline h4 {
+    color: #212423;
+    font-size: 20px;
+    margin: 0 0 12px;
+}
+
+.registration-deadline p {
+    color: #555f59;
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+
+/* LOGOS DEL FOOTER */
+
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.footer-logos {
+    display: flex;
+    gap: 7px;
+}
+
+.footer-logos img {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: contain;
+    background: white;
+}
+
+@media (max-width: 650px) {
+    .footer-logos img {
+        width: 26px;
+        height: 26px;
+    }
+}
