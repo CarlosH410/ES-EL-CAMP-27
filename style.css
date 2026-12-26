@@ -3622,3 +3622,172 @@ body[data-camp="jovenes"] .detail-hero .hero-overlay {
         height: 26px;
     }
 }
+
+
+
+/* ========================================
+   PRIVACIDAD Y COOKIES - UCEA CAMP
+======================================== */
+
+.analytics-aviso {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+
+    width: auto;
+    max-width: 360px;
+
+    padding: 22px;
+
+    background: #202422;
+    color: #ffffff;
+
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 12px;
+
+    box-shadow: 0 10px 40px rgba(0, 0, 0, .25);
+
+    font-family: "DM Sans", sans-serif;
+    font-size: 13px;
+
+    z-index: 9999;
+}
+
+.analytics-aviso[hidden] {
+    display: none;
+}
+
+
+/* IDENTIDAD VISUAL */
+
+.analytics-brand {
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 28px;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 16px;
+}
+
+.analytics-brand span {
+    color: #cf2538;
+}
+
+
+/* TEXTOS */
+
+.analytics-aviso strong {
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.analytics-aviso p {
+    color: rgba(255, 255, 255, .85);
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 8px 0 16px;
+}
+
+.analytics-aviso small {
+    display: block;
+    font-size: 11px;
+    color: rgba(255, 255, 255, .7);
+    line-height: 1.5;
+}
+
+
+/* BOTONES */
+
+.analytics-botones {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.analytics-botones button {
+    flex: 1;
+
+    padding: 10px 14px;
+
+    border-radius: 5px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: background .2s ease;
+}
+
+#analytics-aceptar {
+    background: #cf2538;
+    color: #ffffff;
+    border: 1px solid #cf2538;
+}
+
+#analytics-aceptar:hover {
+    background: #ae1d2d;
+}
+
+#analytics-rechazar {
+    background: transparent;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, .45);
+}
+
+#analytics-rechazar:hover {
+    background: rgba(255, 255, 255, .1);
+}
+
+
+/* PREFERENCIAS EN EL FOOTER */
+
+.analytics-preferencias {
+    display: block;
+    background: transparent;
+
+    color: inherit;
+    border: none;
+
+    font-family: inherit;
+    font-size: 12px;
+
+    margin: 0 auto;
+    padding: 10px 20px;
+
+    cursor: pointer;
+    opacity: .7;
+}
+
+.analytics-preferencias:hover {
+    opacity: 1;
+    text-decoration: underline;
+}
+
+
+/* ADAPTACIÓN A CELULARES */
+
+@media (max-width: 600px) {
+
+    .analytics-aviso {
+        bottom: 12px;
+        left: 12px;
+        right: 12px;
+
+        max-width: none;
+
+        padding: 18px;
+        border-radius: 10px;
+    }
+
+    .analytics-brand {
+        font-size: 25px;
+    }
+
+    .analytics-aviso p {
+        font-size: 12px;
+    }
+
+}

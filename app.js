@@ -105,3 +105,225 @@ if (galleryDialog && typeof galleryDialog.showModal === 'function') {
   galleryDialog.addEventListener('close', () => galleryTrigger?.focus());
   galleryDialog.addEventListener('click', e => { if (e.target === galleryDialog) { const r = galleryDialog.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) galleryDialog.close() } });
 }
+
+// ========================================
+// GOOGLE ANALYTICS - UCEA CAMP
+// ========================================
+
+(() => {
+
+    const ID = "G-HLBS00BZWJ";
+    const CLAVE = "ucea_analytics_consent";
+
+    let analyticsActivo = false;
+
+    const sitioPublicado = [
+        "uceacamp.com",
+        "www.uceacamp.com"
+    ].includes(location.hostname);
+
+    // Protección adicional para adolescentes
+
+    const paginaAdolescentes =
+        location.pathname === "/adolescentes.html";
+
+    // Guardar preferencias de privacidad
+
+    function leerPreferencia() {
+        try {
+            return localStorage.getItem(CLAVE);
+        } catch {
+            return null;
+        }
+    }
+
+    function guardarPreferencia(valor) {
+        try {
+            localStorage.setItem(CLAVE, valor);
+        } catch {
+            // Permitir la navegación sin almacenamiento
+        }
+    }
+
+    // Activar Google Analytics
+
+    function iniciarAnalytics() {
+
+        if (analyticsActivo) return;
+        if (!sitioPublicado) return;
+        if (paginaAdolescentes) return;
+
+        analyticsActivo = true;
+
+        window["ga-disable-" + ID] = false;
+
+        window.dataLayer = window.dataLayer || [];
+
+        window.gtag = function () {
+            window.dataLayer.push(arguments);
+        };
+
+        gtag("consent", "default", {
+            analytics_storage: "denied",
+            ad_storage: "denied",
+            ad_user_data: "denied",
+            ad_personalization: "denied"
+        });
+
+        gtag("consent", "update", {
+            analytics_storage: "granted"
+        });
+
+        gtag("js", new Date());
+
+        gtag("config", ID, {
+            allow_google_signals: false,
+            allow_ad_personalization_signals: false,
+            page_location:
+                location.origin + location.pathname
+        });
+
+        const script = document.createElement("script");
+
+        script.async = true;
+
+        script.src =
+            "https://www.googletagmanager.com/gtag/js?id=" + ID;
+
+        document.head.appendChild(script);
+    }
+
+    // Eliminar cookies propias de Analytics
+
+    function eliminarCookiesAnalytics() {
+
+        document.cookie.split(";").forEach(cookie => {
+
+            const nombre =
+                cookie.split("=")[0].trim();
+
+            if (!/^_ga(?:_|$)/.test(nombre)) return;
+
+            document.cookie =
+                nombre + "=; Max-Age=0; path=/";
+
+            document.cookie =
+                nombre + "=; Max-Age=0; path=/; domain=uceacamp.com";
+        });
+    }
+
+    // Crear aviso de privacidad
+
+    const aviso = document.createElement("section");
+
+    aviso.className = "analytics-aviso";
+
+    aviso.setAttribute(
+        "aria-label",
+        "Preferencias de privacidad"
+    );
+
+    aviso.innerHTML = `
+
+        <div class="analytics-brand">
+            ES ÉL<span> CAMP</span>
+        </div>
+
+        <strong>Valoramos tu privacidad.</strong>
+
+        <p>
+            Utilizamos cookies opcionales para conocer
+            las visitas y mejorar tu experiencia
+            de navegación.
+        </p>
+
+        <div class="analytics-botones">
+
+            <button type="button" id="analytics-aceptar">
+                Aceptar
+            </button>
+
+            <button type="button" id="analytics-rechazar">
+                Rechazar
+            </button>
+
+        </div>
+
+        <small>
+            Podés modificar tus preferencias
+            en cualquier momento.
+        </small>
+    `;
+
+    document.body.appendChild(aviso);
+
+    // Preferencias desde el footer
+
+    const preferencias =
+        document.createElement("button");
+
+    preferencias.type = "button";
+
+    preferencias.className =
+        "analytics-preferencias";
+
+    preferencias.textContent =
+        "Preferencias de cookies";
+
+    const footer =
+        document.querySelector("footer")
+        || document.body;
+
+    footer.appendChild(preferencias);
+
+    // Comprobar consentimiento guardado
+
+    const consentimiento = leerPreferencia();
+
+    aviso.hidden =
+        consentimiento !== null
+        || paginaAdolescentes;
+
+    if (consentimiento === "aceptado") {
+        iniciarAnalytics();
+    }
+
+    // Abrir nuevamente las preferencias
+
+    preferencias.addEventListener("click", () => {
+        aviso.hidden = false;
+    });
+
+    // Aceptar cookies
+
+    document
+        .getElementById("analytics-aceptar")
+        .addEventListener("click", () => {
+
+            guardarPreferencia("aceptado");
+
+            iniciarAnalytics();
+
+            aviso.hidden = true;
+        });
+
+    // Rechazar cookies
+
+    document
+        .getElementById("analytics-rechazar")
+        .addEventListener("click", () => {
+
+            guardarPreferencia("rechazado");
+
+            window["ga-disable-" + ID] = true;
+
+            eliminarCookiesAnalytics();
+
+            aviso.hidden = true;
+
+            if (analyticsActivo) {
+                location.reload();
+            }
+        });
+
+})();
