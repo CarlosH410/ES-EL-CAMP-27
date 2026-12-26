@@ -17,7 +17,9 @@ const archivos = [
   "adolescentes.html",
   "jovenes.html",
   "style.css",
-  "app.js"
+  "app.js",
+  "sitemap.xml",
+  "robots.txt"
 ];
 
 archivos.forEach(archivo => {
