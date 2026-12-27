@@ -3791,3 +3791,84 @@ body[data-camp="jovenes"] .detail-hero .hero-overlay {
     }
 
 }
+
+/* ========================================
+   POLÍTICA DE PRIVACIDAD
+======================================== */
+
+.pagina-privacidad {
+    background: #f5f5ef;
+    color: #202422;
+    font-family: "DM Sans", sans-serif;
+}
+
+.privacidad-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 20px;
+    padding: 24px 6%;
+
+    background: #202422;
+    color: #ffffff;
+}
+
+.privacidad-header a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.privacidad-contenido {
+    max-width: 850px;
+
+    margin: 0 auto;
+    padding: 70px 24px;
+}
+
+.privacidad-etiqueta {
+    color: #cf2538;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.privacidad-contenido h1 {
+    font-size: clamp(36px, 6vw, 60px);
+    line-height: 1.1;
+    margin: 15px 0 24px;
+}
+
+.privacidad-contenido h2 {
+    font-size: 22px;
+    margin: 32px 0 12px;
+}
+
+.privacidad-contenido p {
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 16px;
+}
+
+.privacidad-contenido a {
+    color: #cf2538;
+}
+
+.privacidad-footer {
+    background: #202422;
+    color: #ffffff;
+
+    text-align: center;
+    padding: 30px 20px;
+
+    font-size: 13px;
+}
+
+.privacidad-enlace {
+    display: block;
+    text-align: center;
+    font-size: 12px;
+    padding: 8px;
+    color: inherit;
+    opacity: .75;
+}

@@ -16,6 +16,7 @@ const archivos = [
   "index.html",
   "adolescentes.html",
   "jovenes.html",
+  "privacidad.html",
   "style.css",
   "app.js",
   "sitemap.xml",

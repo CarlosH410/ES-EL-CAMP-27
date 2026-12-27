@@ -253,6 +253,12 @@ if (galleryDialog && typeof galleryDialog.showModal === 'function') {
             Podés modificar tus preferencias
             en cualquier momento.
         </small>
+
+        <a href="privacidad.html"
+            class="privacidad-enlace">
+            Política de privacidad
+        </a>
+
     `;
 
     document.body.appendChild(aviso);
@@ -275,6 +281,22 @@ if (galleryDialog && typeof galleryDialog.showModal === 'function') {
         || document.body;
 
     footer.appendChild(preferencias);
+    if (location.pathname !== "/privacidad.html") {
+
+    const enlacePrivacidad =
+        document.createElement("a");
+
+    enlacePrivacidad.href = "privacidad.html";
+
+    enlacePrivacidad.textContent =
+        "Política de privacidad";
+
+    enlacePrivacidad.className =
+        "privacidad-enlace";
+
+    footer.appendChild(enlacePrivacidad);
+
+}
 
     // Comprobar consentimiento guardado
 
